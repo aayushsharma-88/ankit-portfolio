@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #0b0b0f;
+  --accent-orange: #ea580c;
+  --accent-amber: #f97316;
+  --font-anton: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-plus-jakarta: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-playfair: "Playfair Display", Georgia, serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0b0f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #3f2010;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ea580c;
+}
+
+/* Subtle living portrait keyframes - strictly preserves facial identity */
+@keyframes subtleBreathing {
+  0%,
+  100% {
+    transform: scale(1) translateY(0px);
+  }
+  50% {
+    transform: scale(1.012) translateY(-2px);
+  }
+}
+
+@keyframes subtleHeadSway {
+  0%,
+  100% {
+    transform: rotate(0deg) translateX(0px);
+  }
+  33% {
+    transform: rotate(0.35deg) translateX(1.5px);
+  }
+  66% {
+    transform: rotate(-0.3deg) translateX(-1px);
+  }
+}
+
+@keyframes ambientRimSweep {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translateX(-8%) rotate(-6deg);
+  }
+  50% {
+    opacity: 0.42;
+    transform: translateX(8%) rotate(4deg);
+  }
+}
+
+.animate-living-breath {
+  animation: subtleBreathing 5s ease-in-out infinite;
+}
+
+.animate-living-sway {
+  animation: subtleHeadSway 8s ease-in-out infinite;
+}
+
+.animate-rim-sweep {
+  animation: ambientRimSweep 7s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-living-breath,
+  .animate-living-sway,
+  .animate-rim-sweep {
+    animation: none !important;
+  }
+}
